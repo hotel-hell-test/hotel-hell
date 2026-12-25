@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кто ты в нашем отеле HELL?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #6B1D2A;
+      --burgundy-dark: #4B111C;
+      --rose: #D98C94;
+      --rose-soft: #E9C1C5;
+      --gold: #C9A25B;
+      --gold-light: #E2C68B;
+      --cream: #F3E6D3;
+      --cream-paper: #FAF3E8;
+      --charcoal: #1E1B24;
+      --muted: #5C4E52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'PT Serif', Georgia, serif;
+      background-color: var(--charcoal);
+      background-image:
+        radial-gradient(circle at top center, rgba(217, 140, 148, 0.2), transparent 55%),
+        radial-gradient(circle at bottom center, rgba(107, 29, 42, 0.35), transparent 60%);
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 48px;
+      line-height: 1.55;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      background: var(--cream-paper);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: linear-gradient(180deg, #FDF8F0, var(--cream-paper));
+      border-bottom: 1px solid rgba(201, 162, 91, 0.45);
+    }
+
+    .topbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy-dark);
+      user-select: none;
+    }
+
+    .topbar-star {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      background: transparent;
+      color: var(--burgundy);
+      border: 1px solid rgba(201, 162, 91, 0.65);
+      border-radius: 999px;
+      font-family: 'PT Serif', Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      background: rgba(201, 162, 91, 0.14);
+      border-color: var(--burgundy);
+    }
+
+    .sound-btn.is-muted {
+      color: var(--muted);
+      border-color: rgba(92, 78, 82, 0.35);
+    }
+
+    .sound-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .screen-anim {
+      animation: fadeIn 0.32s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+      overflow: hidden;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--cream);
+      border: 1px dashed rgba(201, 162, 91, 0.6);
+      margin: 12px;
+      border-radius: 8px;
+    }
+
+    .banner-placeholder.show {
+      display: flex;
+    }
+
+    .banner-placeholder strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .banner-placeholder span {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .content {
+      padding: 28px 26px 32px;
+    }
+
+    max-width: 540px {
+      body { padding: 10px 8px 32px; }
+      .topbar { padding: 8px 12px; }
+      .topbar-brand { font-size: 13px; letter-spacing: 0.16em; }
+      .sound-btn { padding: 4px 9px; font-size: 11.5px; }
+      .content { padding: 20px 16px 24px; }
+    }
+
+    .eyebrow {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--burgundy-dark);
+      line-height: 1.18;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(24px, 4.4vw, 32px);
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .divider {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 20px;
+    }
+
+    .intro-text p {
+      font-size: 16px;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+
+    .intro-text p:last-child {
+      margin-bottom: 0;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      margin-top: 24px;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      font-family: 'PT Serif', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--burgundy-dark);
+      box-shadow: 0 6px 18px rgba(107, 29, 42, 0.3);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--burgundy);
+      border: 1.5px solid var(--burgundy);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(107, 29, 42, 0.08);
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(92, 78, 82, 0.35);
+      margin-top: 10px;
+      font-weight: 400;
+      padding: 12px 20px;
+      font-size: 14.5px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--burgundy);
+      border-color: var(--burgundy);
+      background: rgba(107, 29, 42, 0.04);
+      box-shadow: none;
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(107, 29, 42, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--burgundy), var(--gold));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(201, 162, 91, 0.55);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: 'PT Serif', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.48;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--burgundy);
+      background: #FFF9F2;
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+      background: var(--rose-soft);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .back-link:hover {
+      color: var(--burgundy);
+    }
+
+    .result-role {
+      font-size: clamp(30px, 5.5vw, 42px);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .result-desc {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: var(--charcoal);
+      text-align: left;
+      background: #FFFFFF;
+      border: 1px solid rgba(201, 162, 91, 0.45);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      text-align: center;
+      font-size: 14px;
+      color: var(--burgundy);
+      margin-top: 10px;
+      min-height: 20px;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 14, 22, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--cream-paper);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .modal-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 91, 0.6);
+      background: transparent;
+      color: var(--burgundy);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: rgba(107, 29, 42, 0.08);
+    }
+
+    .card-preview {
+      max-width: 100%;
+      max-height: 58vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid rgba(201, 162, 91, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      display: block;
+    }
+
+    .modal-actions {
+      width: 100%;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-actions .btn {
+      margin-top: 0;
+      padding: 13px 18px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-star">✦</span>
+        <span>Hotel Hell</span>
+      </div>
+      <button class="sound-btn" id="sound-btn" type="button" onclick="toggleSound()" aria-label="Переключить звук"></button>
+    </header>
+    <div id="screen"></div>
+  </main>
+
+  <div class="modal-backdrop" id="share-modal" onclick="closeShareModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div class="modal-title">Карточка результата</div>
+        <button class="modal-close" type="button" onclick="closeShareModal()" aria-label="Закрыть">×</button>
+      </div>
+      <img id="share-card-img" class="card-preview" alt="Карточка результата Hotel Hell" />
+      <div class="modal-actions">
+        <button class="btn" id="modal-download-btn" type="button">Скачать карточку (PNG)</button>
+        <button class="btn btn-secondary" id="modal-copy-btn" type="button">Скопировать текст и ссылку</button>
+      </div>
+      <div class="toast" id="modal-toast"></div>
+    </div>
+  </div>
+
+  <script>
+    const INTRO = {
+      title: 'Кто ты в нашем отеле HELL?',
+      banner: 'cover',
+      paragraphs: [
+        'Добро пожаловать в отель HELL!',
+        'Мы рады каждому гостю, сотруднику и человеку, который по недоразумению оказался не в том списке. У нас ценят индивидуальность, инициативу и умение сохранять лицо в обстоятельствах, когда остальные уже потеряли не только лицо, но и ключи от номера.',
+        'Предлагаем пройти небольшой тест и выяснить, какое место ты мог бы занять в нашем замечательном заведении.',
+        'Отвечай честно. Здесь нет неправильных ответов. Хотя некоторые из них мы обязательно обсудим с управляющим.'
+      ]
+    };
+
+    const QUESTIONS = [
+      {
+        title: '1. Утро в отеле. Ты просыпаешься и первым делом…',
+        banner: 'q1',
+        options: [
+          { text: 'Проверяю, не изменилось ли что-нибудь за время моего отсутствия. Мир удивительно быстро приходит в движение, стоит ненадолго отвернуться. И далеко не всегда в нужную сторону.', role: 'porter' },
+          { text: 'Не тороплюсь вставать. В конце концов, если от меня что-то действительно нужно, мир вполне способен подождать ещё десять минут. А лучше пятнадцать.', role: 'vip' },
+          { text: 'Смотрю на часы, потом в окно, потом снова на часы. Утро, конечно, прекрасно, но хотелось бы сначала понять, насколько оно ко мне благосклонно.', role: 'bartender' },
+          { text: 'Пытаюсь вспомнить, чем закончился вчерашний вечер. Если воспоминания приятные, значит, день уже начался неплохо. Если нет, придётся проявить фантазию.', role: 'guest' },
+          { text: 'Сначала привожу мысли в порядок, потом всё остальное. Утро не место для хаоса. Для него у нас, кажется, предусмотрено остальное время суток.', role: 'manager' },
+          { text: 'Выясняю, какие планы на день и кто уже успел их испортить. Не люблю сюрпризы, особенно те, которые преподносят мне с довольным лицом.', role: 'owner' }
+        ]
+      },
+      {
+        title: '2. Тебе поручили ответственное дело. Как ты к нему подойдёшь?',
+        banner: 'q2',
+        options: [
+          { text: 'Уточню детали, оценю возможные последствия и только потом соглашусь. Оптимизм — прекрасное качество, но я предпочитаю не оплачивать его из собственного кармана.', role: 'vip' },
+          { text: 'Соглашусь, если дело обещает быть интересным. В крайнем случае останется хорошая история. А хорошая история иногда стоит дороже самого результата.', role: 'bartender' },
+          { text: 'Возьмусь с интересом. Не обещаю, что всё пойдёт по первоначальному плану, но скучно точно не будет. А это уже неплохое начало.', role: 'guest' },
+          { text: 'Постараюсь сделать всё как можно лучше. Если уж браться за дело, то так, чтобы потом не пришлось краснеть за результат. Хотя за чужие результаты иногда приходится.', role: 'manager' },
+          { text: 'Сначала выясню, зачем это вообще нужно и кому принесёт пользу. Не люблю бессмысленную деятельность. Особенно когда её пытаются выдать за стратегически важную.', role: 'owner' },
+          { text: 'Посмотрю, кто ещё участвует. Одно дело — ввязаться в историю, другое — потом объяснять, почему всё пошло именно так. Компания имеет значение.', role: 'porter' }
+        ]
+      },
+      {
+        title: '3. В отеле что-то случилось. Неприятность, неожиданность, все немного растеряны. Твоя реакция?',
+        banner: 'q3',
+        options: [
+          { text: 'Сначала оценю обстановку. Паника редко помогает, а вот лишние движения иногда создают дополнительные проблемы. Особенно если их много и одновременно.', role: 'owner' },
+          { text: 'Постараюсь понять, насколько всё серьёзно. Если ситуация поправима, не вижу причин портить себе настроение раньше времени. Если нет — тем более.', role: 'vip' },
+          { text: 'Ну что ж, бывает. Главное — не делать вид, будто ничего не произошло. Хотя иногда именно это и выглядит самым подозрительным.', role: 'bartender' },
+          { text: 'Мне интересно, как всё дошло до такого. Не из праздного любопытства, разумеется. Хотя и оно тоже присутствует.', role: 'guest' },
+          { text: 'Сохраняю спокойствие и смотрю, кому сейчас нужнее всего помощь. Не люблю стоять в стороне, когда вокруг люди начинают терять самообладание.', role: 'manager' },
+          { text: 'Сначала выясню, кто уже в курсе. Не хотелось бы случайно оказаться последним человеком, который узнал о событии, в котором уже успел поучаствовать.', role: 'porter' }
+        ]
+      },
+      {
+        title: '4. Идеальный вечер в отеле — это…',
+        banner: 'q4',
+        options: [
+          { text: 'Хорошая компания, интересные разговоры и ощущение, что вечер может закончиться чем угодно. Желательно чем-нибудь запоминающимся.', role: 'guest' },
+          { text: 'Тишина, уют и возможность наконец-то побыть наедине с собой. Не нужно постоянно быть частью чьего-то праздника.', role: 'porter' },
+          { text: 'Атмосфера, в которой всё складывается само собой. Никаких обязательств, расписаний и людей, которые спрашивают, почему ты ещё не там, где должен быть.', role: 'owner' },
+          { text: 'Вечер, когда можно забыть о формальностях и позволить себе немного больше обычного. Жизнь слишком коротка, чтобы всё время вести себя прилично.', role: 'vip' },
+          { text: 'Когда всё идёт так, как задумано. И даже если никто этого не замечает, я-то знаю, насколько это приятно.', role: 'manager' },
+          { text: 'Возможность поговорить с кем-нибудь по душам. Иногда один хороший разговор стоит целого вечера развлечений.', role: 'bartender' }
+        ]
+      },
+      {
+        title: '5. Хозяева отеля спрашивают твоё мнение. Что будешь делать?',
+        banner: 'q5',
+        options: [
+          { text: 'Скажу честно, что думаю. Если спрашивают мнение, значит, должны быть готовы его услышать. Иначе можно было просто спросить у зеркала.', role: 'owner' },
+          { text: 'Сначала пойму, чего именно от меня ждут. Иногда людям нужна правда, иногда поддержка, а иногда просто подтверждение того, что они и без того всё решили правильно.', role: 'bartender' },
+          { text: 'Не стану торопиться с ответом. У меня есть привычка сначала подумать, а уже потом произносить вещи, которые могут запомнить надолго.', role: 'porter' },
+          { text: 'Постараюсь разрядить обстановку. Не всякий разговор обязан превращаться в заседание чрезвычайной комиссии.', role: 'guest' },
+          { text: 'Выскажусь, если действительно есть что сказать. Не вижу смысла производить впечатление человека с мнением по каждому вопросу. Хотя иногда это весьма полезный талант.', role: 'manager' },
+          { text: 'Скажу то, что считаю нужным, даже если кому-то это не понравится. В конце концов, приглашали не для того, чтобы я красиво кивал.', role: 'vip' }
+        ]
+      },
+      {
+        title: '6. Старший управляющий просит тебя об услуге. Твои действия?',
+        banner: 'q6',
+        options: [
+          { text: 'Сначала уточню, насколько срочно. У меня тоже есть дела, планы и весьма убедительная причина не менять их без необходимости.', role: 'vip' },
+          { text: 'Если могу помочь, помогу. Не вижу смысла превращать обычную просьбу в дипломатические переговоры.', role: 'bartender' },
+          { text: 'Спрошу, почему именно я. Не из вредности. Просто мне нравится понимать, почему выбор пал именно на меня.', role: 'porter' },
+          { text: 'Соглашусь, но не обещаю, что всё пройдёт незаметно. У меня даже самые простые истории почему-то приобретают сюжет.', role: 'guest' },
+          { text: 'Сделаю, если это действительно важно. Иногда нужно уметь отложить собственные желания ради чего-то большего.', role: 'manager' },
+          { text: 'Сначала немного поворчу для порядка. Потом, скорее всего, всё равно помогу. У меня репутация, её нужно поддерживать.', role: 'owner' }
+        ]
+      },
+      {
+        title: '7. Как ты относишься к деньгам?',
+        banner: 'q7',
+        options: [
+          { text: 'Деньги любят счёт. А я люблю понимать, куда они исчезают. Особенно когда исчезают быстрее, чем появляются.', role: 'manager' },
+          { text: 'Деньги нужны, чтобы жить, а не наоборот. Конечно, приятно иметь запас, но превращать жизнь в бесконечное накопление — сомнительное удовольствие.', role: 'bartender' },
+          { text: 'Я умею ценить хорошую вещь и не вижу смысла отказывать себе в удовольствии только ради красивой цифры на счету.', role: 'vip' },
+          { text: 'Деньги — это свобода выбора. Чем их больше, тем меньше людей могут объяснять мне, как правильно жить.', role: 'owner' },
+          { text: 'Стараюсь не тратить бездумно. Но если что-то действительно приносит радость, иногда можно закрыть глаза на ценник. Один раз живём, в конце концов.', role: 'porter' },
+          { text: 'У меня с деньгами отношения сложные. Они приходят, мы приятно проводим время, а потом почему-то расстаёмся. Видимо, не судьба.', role: 'guest' }
+        ]
+      }
+    ];
+
+    const ROLES = {
+      owner: {
+        title: 'Хозяин положения',
+        banner: 'role-owner',
+        description: 'Ты не обязательно стремишься быть главным. Просто почему-то именно к тебе в итоге обращаются, когда остальные уже перепробовали всё. У тебя есть собственное представление о том, как должен выглядеть порядок, и довольно мало терпения к тем, кто пытается его переосмыслить без согласования. Ты умеешь держать лицо, даже когда внутри уже мысленно увольняешь половину присутствующих.'
+      },
+      manager: {
+        title: 'Старший управляющий',
+        banner: 'role-manager',
+        description: 'Ты из тех людей, благодаря которым окружающие могут позволить себе не замечать, сколько всего держится на одном человеке. Ты замечаешь детали, помнишь договорённости и предпочитаешь, чтобы слова не расходились с действиями. Иногда тебе стоит позволять себе немного хаоса. Хотя бы ради эксперимента.'
+      },
+      vip: {
+        title: 'VIP-гость',
+        banner: 'role-vip',
+        description: 'Ты знаешь себе цену и не считаешь нужным доказывать её каждому встречному. Умеешь получать удовольствие от жизни, ценишь внимание и не особенно любишь, когда тебе диктуют условия. Впрочем, иногда ты настолько хорошо устроился, что окружающие начинают подозревать: возможно, ты здесь не просто так.'
+      },
+      guest: {
+        title: 'Постоялец',
+        banner: 'role-guest',
+        description: 'Ты приехал сюда за впечатлениями, а не за дополнительными обязанностями. Любишь свободу, новые знакомства и возможность свернуть не туда, куда советуют указатели. Тебя сложно удержать в рамках, зато довольно легко уговорить на очередную авантюру. Главное, чтобы потом было что вспомнить.'
+      },
+      porter: {
+        title: 'Ночной портье',
+        banner: 'role-porter',
+        description: 'Ты не из тех, кому обязательно нужно находиться в центре внимания. Тебе комфортнее наблюдать, замечать то, что ускользает от других, и появляться именно тогда, когда это действительно необходимо. Ты знаешь больше, чем говоришь, и говоришь меньше, чем мог бы. В отеле такие люди особенно ценны. И немного подозрительны.'
+      },
+      bartender: {
+        title: 'Бармен',
+        banner: 'role-bartender',
+        description: 'Ты умеешь находить общий язык с самыми разными людьми и, кажется, знаешь о человеческой природе чуть больше, чем положено. Любишь атмосферу, хорошие истории и разговоры, которые начинаются ни о чём, а заканчиваются неожиданными признаниями. Ты не всегда решаешь чужие проблемы, но умеешь сделать так, чтобы они хотя бы на время перестали казаться такими страшными.'
+      }
+    };
+
+    const ROLE_PRIORITY = ['owner', 'vip', 'manager', 'bartender', 'porter', 'guest'];
+    const IMG_EXTS = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
+
+    // =========================================================
+    // ОТЕЛЬНАЯ БОССА-НОВА ДЛЯ ЛИФТА (тёплый роудс, бас, шейкер,
+    // деревянный римшот и бархатный низкий саксофон без писка)
+    // + автоподхват music.mp3 и ambience.mp3, если они залиты
+    // =========================================================
+    let soundEnabled = true;
+    let audioStarted = false;
+    let audioCtx = null;
+    let masterGain = null;
+    let bossaBus = null;
+    let schedulerTimer = null;
+    let nextStepTime = 0;
+    let currentStep = 0;
+    let noiseBuffer = null;
+
+    const customMusic = new Audio('music.mp3');
+    customMusic.loop = true;
+    customMusic.volume = 0;
+    let customMusicPlaying = false;
+
+    const customAmbience = new Audio('ambience.mp3');
+    customAmbience.loop = true;
+    customAmbience.volume = 0;
+    let customAmbiencePlaying = false;
+
+    function fadeHtmlAudio(audio, targetVol, ms = 900) {
+      const steps = 18;
+      const startVol = audio.volume;
+      const stepTime = ms / steps;
+      let current = 0;
+      const timer = setInterval(() => {
+        current += 1;
+        audio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * (current / steps)));
+        if (current >= steps) {
+          clearInterval(timer);
+          if (targetVol === 0) audio.pause();
+        }
+      }, stepTime);
+    }
+
+    function ensureAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) {
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = soundEnabled ? 1 : 0;
+        masterGain.connect(audioCtx.destination);
+
+        const len = audioCtx.sampleRate * 2;
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function getOutputBus() {
+      return bossaBus || masterGain;
+    }
+
+    // Мягкий бумажный щелчок выбора ответа
+    function playPaperClick() {
+      if (!soundEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx || !noiseBuffer) return;
+      const now = ctx.currentTime;
+
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1200, now);
+      filter.Q.setValueAtTime(1.0, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.075, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      src.start(now, Math.random() * 1.2, 0.04);
+    }
+
+    // Вибрафон — мягкий тёплый звук для финального экрана (как лифт отеля)
+    function playVibeNote(time, freq, duration = 1.6, vol = 0.05) {
+      const ctx = audioCtx;
+      const dest = getOutputBus();
+      if (!ctx || !dest) return;
+
+      const osc = ctx.createOscillator();
+      const harmonic = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const hGain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, time);
+      harmonic.type = 'sine';
+      harmonic.frequency.setValueAtTime(freq * 4, time);
+
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(vol, time + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+      hGain.gain.setValueAtTime(0.0001, time);
+      hGain.gain.linearRampToValueAtTime(vol * 0.08, time + 0.006);
+      hGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+
+      osc.connect(gain);
+      harmonic.connect(hGain);
+      hGain.connect(gain);
+      gain.connect(dest);
+
+      osc.start(time);
+      harmonic.start(time);
+      osc.stop(time + duration + 0.05);
+      harmonic.stop(time + 0.18);
+    }
+
+    function playWarmRevealChord() {
+      if (!soundEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [349.23, 440.00, 523.25, 659.25]; // F4, A4, C5, E5
+      notes.forEach((f, idx) => {
+        playVibeNote(now + idx * 0.085, f, 1.8, 0.042);
+      });
+    }
+
+    // --- Босса-нова для отельного лифта (96 BPM, шаг = восьмая нота) ---
+    const BPM = 96;
+    const EIGHTH = 60 / BPM / 2; // 0.3125 c
+
+    // Классическая 4-тактовая гармония отельной босса-новы: Fmaj7 -> G9 -> Gm7 -> C9
+    const BOSSA_BARS = [
+      { root: 87.31,  fifth: 130.81, chord: [174.61, 220.00, 261.63, 329.63] }, // Fmaj7
+      { root: 98.00,  fifth: 146.83, chord: [174.61, 220.00, 246.94, 293.66] }, // G9
+      { root: 98.00,  fifth: 146.83, chord: [174.61, 233.08, 293.66, 349.23] }, // Gm7
+      { root: 130.81, fifth: 98.00,  chord: [164.81, 233.08, 293.66, 329.63] }  // C9
+    ];
+
+    // Две спокойные, низкие и бархатные мелодии саксофона (32 восьмых = 4 такта)
+    // Формат: [шаг 0..31, частота Гц, длительность в восьмых]
+    const MELODY_A = [
+      [0,  392.00, 2.3], // G4
+      [3,  329.63, 1.4], // E4
+      [5,  261.63, 2.5], // C4
+      [8,  293.66, 2.3], // D4
+      [11, 246.94, 1.4], // B3
+      [13, 220.00, 2.6], // A3
+      [16, 349.23, 2.3], // F4
+      [19, 293.66, 1.4], // D4
+      [21, 233.08, 2.5], // Bb3
+      [24, 293.66, 1.8], // D4
+      [26, 261.63, 1.8], // C4
+      [28, 196.00, 3.2]  // G3
+    ];
+
+    const MELODY_B = [
+      [1,  440.00, 1.8], // A4
+      [3,  392.00, 1.8], // G4
+      [6,  329.63, 1.8], // E4
+      [9,  293.66, 2.6], // D4
+      [13, 246.94, 2.3], // B3
+      [16, 392.00, 1.7], // G4
+      [18, 349.23, 1.7], // F4
+      [20, 293.66, 2.9], // D4
+      [24, 329.63, 1.8], // E4
+      [26, 293.66, 1.8], // D4
+      [28, 261.63, 3.2]  // C4
+    ];
+
+    // Тёплый округлый бас босса-новы
+    function playBossaBass(time, freq, durSec) {
+      const ctx = audioCtx;
+      const dest = getOutputBus();
+      if (!ctx || !dest) return;
+
+      const osc = ctx.createOscillator();
+      const over = ctx.createOscillator();
+      const lp = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, time);
+      over.type = 'triangle';
+      over.frequency.setValueAtTime(freq, time);
+
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(320, time);
+      lp.frequency.exponentialRampToValueAtTime(140, time + durSec);
+
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(0.11, time + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + durSec);
+
+      osc.connect(lp);
+      over.connect(lp);
+      lp.connect(gain);
+      gain.connect(dest);
+
+      osc.start(time);
+      over.start(time);
+      osc.stop(time + durSec + 0.04);
+      over.stop(time + durSec + 0.04);
+    }
+
+    // Мягкий отельный электропиано-роудс (тёплые синусы без резких гармоник)
+    function playRhodesChord(time, notes, durSec = 0.72, vol = 0.026) {
+      const ctx = audioCtx;
+      const dest = getOutputBus();
+      if (!ctx || !dest) return;
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(860, time);
+      lp.frequency.exponentialRampToValueAtTime(480, time + durSec);
+      lp.connect(dest);
+
+      notes.forEach((freq, i) => {
+        const t = time + i * 0.015;
+        const osc = ctx.createOscillator();
+        const bell = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const bGain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        bell.type = 'sine';
+        bell.frequency.setValueAtTime(freq * 2, t);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(vol, t + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + durSec);
+
+        bGain.gain.setValueAtTime(0.0001, t);
+        bGain.gain.linearRampToValueAtTime(vol * 0.16, t + 0.008);
+        bGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+
+        osc.connect(gain);
+        bell.connect(bGain);
+        bGain.connect(gain);
+        gain.connect(lp);
+
+        osc.start(t);
+        bell.start(t);
+        osc.stop(t + durSec + 0.05);
+        bell.stop(t + 0.15);
+      });
+    }
+
+    // Тихий шелковистый шейкер босса-новы
+    function playShaker(time, accent = false) {
+      const ctx = audioCtx;
+      const dest = getOutputBus();
+      if (!ctx || !dest || !noiseBuffer) return;
+
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(accent ? 5200 : 4400, time);
+      bp.Q.setValueAtTime(2.2, time);
+
+      const gain = ctx.createGain();
+      const peak = accent ? 0.013 : 0.007;
+      const dur = accent ? 0.065 : 0.045;
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(peak, time + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+      src.connect(bp);
+      bp.connect(gain);
+      gain.connect(dest);
+      src.start(time, Math.random() * 1.3, dur + 0.02);
+    }
+
+    // Мягкий деревянный римшот (клаве босса-новы)
+    function playRimClick(time) {
+      const ctx = audioCtx;
+      const dest = getOutputBus();
+      if (!ctx || !dest) return;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(760, time);
+      osc.frequency.exponentialRampToValueAtTime(340, time + 0.022);
+
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(0.024, time + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.032);
+
+      osc.connect(gain);
+      gain.connect(dest);
+      osc.start(time);
+      osc.stop(time + 0.04);
+    }
+
+    // Бархатный, НЕ пищащий приглушённый саксофон (только чистые гармоники, без sawtooth и резкого Q)
+    function playMellowSax(time, freq, durSec, vol = 0.044) {
+      const ctx = audioCtx;
+      const dest = getOutputBus();
+      if (!ctx || !dest) return;
+
+      // Собираем мягкий духовой тембр из 3 синусов (основной + тёплая 2-я + тихая 3-я гармоника)
+      const h1 = ctx.createOscillator();
+      const h2 = ctx.createOscillator();
+      const h3 = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      const g3 = ctx.createGain();
+
+      h1.type = 'sine';
+      h2.type = 'sine';
+      h3.type = 'sine';
+
+      // Едва заметный мягкий подъезд к ноте
+      h1.frequency.setValueAtTime(freq * 0.992, time);
+      h1.frequency.exponentialRampToValueAtTime(freq, time + 0.075);
+      h2.frequency.setValueAtTime(freq * 2 * 0.992, time);
+      h2.frequency.exponentialRampToValueAtTime(freq * 2, time + 0.075);
+      h3.frequency.setValueAtTime(freq * 3 * 0.992, time);
+      h3.frequency.exponentialRampToValueAtTime(freq * 3, time + 0.075);
+
+      g2.gain.value = 0.24;
+      g3.gain.value = 0.07;
+
+      // Очень деликатное, медленное вибрато
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.setValueAtTime(4.6, time);
+      lfoGain.gain.setValueAtTime(0.0001, time);
+      lfoGain.gain.linearRampToValueAtTime(freq * 0.0055, time + Math.min(0.45, durSec * 0.6));
+      lfo.connect(lfoGain);
+      lfoGain.connect(h1.frequency);
+
+      // Гладкий НЧ-фильтр БЕЗ резонансного писка (Q = 0.7)
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.Q.value = 0.7;
+      lp.frequency.setValueAtTime(420, time);
+      lp.frequency.exponentialRampToValueAtTime(720, time + 0.16);
+      lp.frequency.exponentialRampToValueAtTime(520, time + durSec);
+
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, time);
+      env.gain.linearRampToValueAtTime(vol, time + 0.11);
+      env.gain.setValueAtTime(vol * 0.85, time + Math.max(0.14, durSec - 0.18));
+      env.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.12);
+
+      h1.connect(lp);
+      h2.connect(g2); g2.connect(lp);
+      h3.connect(g3); g3.connect(lp);
+      lp.connect(env);
+      env.connect(dest);
+
+      // Едва заметное тёплое дыхание воздуха
+      if (noiseBuffer) {
+        const air = ctx.createBufferSource();
+        air.buffer = noiseBuffer;
+        const airFilter = ctx.createBiquadFilter();
+        airFilter.type = 'bandpass';
+        airFilter.frequency.setValueAtTime(1100, time);
+        airFilter.Q.value = 1.5;
+        const airGain = ctx.createGain();
+        airGain.gain.setValueAtTime(0.0001, time);
+        airGain.gain.linearRampToValueAtTime(0.0032, time + 0.08);
+        airGain.gain.exponentialRampToValueAtTime(0.0001, time + durSec * 0.75);
+        air.connect(airFilter);
+        airFilter.connect(airGain);
+        airGain.connect(dest);
+        air.start(time, Math.random() * 1.1, durSec);
+      }
+
+      const stopAt = time + durSec + 0.16;
+      h1.start(time); h2.start(time); h3.start(time); lfo.start(time);
+      h1.stop(stopAt); h2.stop(stopAt); h3.stop(stopAt); lfo.stop(stopAt);
+    }
+
+    function scheduleBossaStep(stepNumber, time) {
+      const step32 = stepNumber % 32;
+      const barIdx = Math.floor(step32 / 8); // 0..3
+      const stepInBar = step32 % 8;          // 0..7
+      const cycleMode = Math.floor(stepNumber / 32) % 3; // 0: сакс A, 1: сакс B, 2: только вибрафон/роудс
+      const bar = BOSSA_BARS[barIdx];
+
+      // 1. Бас босса-новы (дум... ба-дум... ба-дум)
+      if (stepInBar === 0) {
+        playBossaBass(time, bar.root, EIGHTH * 2.8);
+      } else if (stepInBar === 3) {
+        playBossaBass(time, bar.fifth, EIGHTH * 0.9);
+      } else if (stepInBar === 4) {
+        playBossaBass(time, bar.fifth, EIGHTH * 2.8);
+      } else if (stepInBar === 7) {
+        playBossaBass(time, bar.root, EIGHTH * 0.9);
+      }
+
+      // 2. Аккорды роудса (классический двухтактовый рисунок босса-новы)
+      const isEvenBar = barIdx % 2 === 0;
+      if (isEvenBar && (stepInBar === 0 || stepInBar === 3 || stepInBar === 6)) {
+        playRhodesChord(time, bar.chord, stepInBar === 6 ? EIGHTH * 2.1 : EIGHTH * 2.4, 0.025);
+      } else if (!isEvenBar && (stepInBar === 1 || stepInBar === 4 || stepInBar === 6)) {
+        playRhodesChord(time, bar.chord, EIGHTH * 2.2, 0.023);
+      }
+
+      // 3. Тихий шейкер на каждую восьмую
+      playShaker(time, stepInBar % 2 === 0);
+
+      // 4. Деревянный римшот (клаве босса-новы)
+      if ((isEvenBar && (stepInBar === 0 || stepInBar === 3 || stepInBar === 6)) ||
+          (!isEvenBar && (stepInBar === 2 || stepInBar === 5))) {
+        playRimClick(time);
+      }
+
+      // 5. Мягкий низкий саксофон (2 цикла играет, 3-й отдыхает — на 3-м тихий перелив вибрафона)
+      if (cycleMode === 0 || cycleMode === 1) {
+        const melody = cycleMode === 0 ? MELODY_A : MELODY_B;
+        melody.forEach(([s, freq, durEighths]) => {
+          if (s === step32) {
+            playMellowSax(time, freq, durEighths * EIGHTH, 0.044);
+          }
+        });
+      } else if (stepInBar === 0) {
+        // Лёгкий акцент вибрафона в «инструментальной» паузе
+        playVibeNote(time, bar.chord[3] * 2, 1.5, 0.022);
+      }
+    }
+
+    function startProceduralBossa() {
+      if (schedulerTimer) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      bossaBus = ctx.createGain();
+      bossaBus.gain.setValueAtTime(0.0001, ctx.currentTime);
+      bossaBus.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 1.1);
+
+      // Тёплая «отельная» реверберация (мягкий низкочастотный delay)
+      const delay = ctx.createDelay(0.5);
+      delay.delayTime.value = 0.23;
+      const delayLp = ctx.createBiquadFilter();
+      delayLp.type = 'lowpass';
+      delayLp.frequency.value = 900;
+      const feedback = ctx.createGain();
+      feedback.gain.value = 0.26;
+      const wet = ctx.createGain();
+      wet.gain.value = 0.24;
+
+      bossaBus.connect(masterGain);
+      bossaBus.connect(delay);
+      delay.connect(delayLp);
+      delayLp.connect(feedback);
+      feedback.connect(delay);
+      delayLp.connect(wet);
+      wet.connect(masterGain);
+
+      nextStepTime = ctx.currentTime + 0.08;
+      currentStep = 0;
+
+      schedulerTimer = setInterval(() => {
+        if (!audioCtx) return;
+        while (nextStepTime < audioCtx.currentTime + 0.35) {
+          scheduleBossaStep(currentStep, nextStepTime);
+          nextStepTime += EIGHTH;
+          currentStep += 1;
+        }
+      }, 120);
+    }
+
+    function stopProceduralBossa() {
+      if (schedulerTimer) {
+        clearInterval(schedulerTimer);
+        schedulerTimer = null;
+      }
+    }
+
+    function startBackgroundAudio() {
+      if (audioStarted || !soundEnabled) return;
+      audioStarted = true;
+      ensureAudioCtx();
+
+      customMusic.play().then(() => {
+        customMusicPlaying = true;
+        fadeHtmlAudio(customMusic, 0.34, 1200);
+        stopProceduralBossa();
+      }).catch(() => {
+        customMusicPlaying = false;
+        startProceduralBossa();
+      });
+
+      customAmbience.play().then(() => {
+        customAmbiencePlaying = true;
+        fadeHtmlAudio(customAmbience, 0.22, 1400);
+      }).catch(() => {
+        customAmbiencePlaying = false;
+      });
+    }
+
+    function renderSoundButton() {
+      const btn = document.getElementById('sound-btn');
+      if (!btn) return;
+      if (soundEnabled) {
+        btn.classList.remove('is-muted');
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Звук</span>
+        `;
+      } else {
+        btn.classList.add('is-muted');
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span>Без звука</span>
+        `;
+      }
+    }
+
+    window.toggleSound = function() {
+      soundEnabled = !soundEnabled;
+      renderSoundButton();
+
+      if (soundEnabled) {
+        if (!audioStarted) {
+          startBackgroundAudio();
+        } else {
+          if (audioCtx && masterGain) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.setTargetAtTime(1, audioCtx.currentTime, 0.12);
+          }
+          if (customMusicPlaying) {
+            customMusic.play().catch(() => {});
+            fadeHtmlAudio(customMusic, 0.34, 600);
+          }
+          if (customAmbiencePlaying) {
+            customAmbience.play().catch(() => {});
+            fadeHtmlAudio(customAmbience, 0.22, 600);
+          }
+        }
+        playPaperClick();
+      } else {
+        if (audioCtx && masterGain) {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08);
+        }
+        if (customMusicPlaying) fadeHtmlAudio(customMusic, 0, 400);
+        if (customAmbiencePlaying) fadeHtmlAudio(customAmbience, 0, 400);
+      }
+    };
+
+    // =========================================================
+    // ГЕНЕРАЦИЯ КАРТОЧКИ РЕЗУЛЬТАТА (PNG 1080×1350)
+    // =========================================================
+    let latestCardUrl = null;
+    let latestCardBlob = null;
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? current + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    async function buildShareCardBlob(roleKey) {
+      const role = ROLES[roleKey];
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const W = 1080;
+      const H = 1350;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#FDF8F0');
+      bgGrad.addColorStop(1, '#F3E6D3');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#C9A25B';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+      ctx.strokeStyle = 'rgba(201, 162, 91, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.fillStyle = '#6B1D2A';
+      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✦   H O T E L   H E L L   ✦', W / 2, 86);
+
+      const imgX = 64;
+      const imgY = 126;
+      const imgW = W - 128;
+      const imgH = 536;
+
+      ctx.save();
+      drawRoundedRect(ctx, imgX, imgY, imgW, imgH, 12);
+      ctx.clip();
+
+      const liveImg = document.querySelector('#screen .banner-wrap img');
+      if (liveImg && liveImg.complete && liveImg.naturalWidth > 0 && liveImg.style.display !== 'none') {
+        const srcRatio = liveImg.naturalWidth / liveImg.naturalHeight;
+        const dstRatio = imgW / imgH;
+        let sx = 0, sy = 0, sw = liveImg.naturalWidth, sh = liveImg.naturalHeight;
+        if (srcRatio > dstRatio) {
+          sw = sh * dstRatio;
+          sx = (liveImg.naturalWidth - sw) / 2;
+        } else {
+          sh = sw / dstRatio;
+          sy = (liveImg.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(liveImg, sx, sy, sw, sh, imgX, imgY, imgW, imgH);
+      } else {
+        const phGrad = ctx.createLinearGradient(imgX, imgY, imgX + imgW, imgY + imgH);
+        phGrad.addColorStop(0, '#4B111C');
+        phGrad.addColorStop(1, '#6B1D2A');
+        ctx.fillStyle = phGrad;
+        ctx.fillRect(imgX, imgY, imgW, imgH);
+        ctx.fillStyle = '#E2C68B';
+        ctx.font = '700 52px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('HOTEL HELL', W / 2, imgY + imgH / 2);
+      }
+      ctx.restore();
+
+      drawRoundedRect(ctx, imgX, imgY, imgW, imgH, 12);
+      ctx.strokeStyle = '#C9A25B';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#6B1D2A';
+      ctx.font = '700 22px "PT Serif", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('М О Я   Р О Л Ь   В   О Т Е Л Е', W / 2, 718);
+
+      ctx.fillStyle = '#4B111C';
+      ctx.font = '700 72px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(role.title, W / 2, 790);
+
+      const divGrad = ctx.createLinearGradient(W / 2 - 140, 0, W / 2 + 140, 0);
+      divGrad.addColorStop(0, 'rgba(201,162,91,0)');
+      divGrad.addColorStop(0.5, '#C9A25B');
+      divGrad.addColorStop(1, 'rgba(201,162,91,0)');
+      ctx.fillStyle = divGrad;
+      ctx.fillRect(W / 2 - 140, 836, 280, 2.5);
+
+      const boxX = 64;
+      const boxY = 866;
+      const boxW = W - 128;
+      const boxH = 344;
+      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 14);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(201, 162, 91, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#1E1B24';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      let fontSize = 27;
+      let lineHeight = 39;
+      ctx.font = `400 ${fontSize}px "PT Serif", Georgia, serif`;
+      let lines = wrapCanvasLines(ctx, role.description, boxW - 72);
+      while (lines.length * lineHeight > boxH - 52 && fontSize > 20) {
+        fontSize -= 1;
+        lineHeight = Math.round(fontSize * 1.44);
+        ctx.font = `400 ${fontSize}px "PT Serif", Georgia, serif`;
+        lines = wrapCanvasLines(ctx, role.description, boxW - 72);
+      }
+      const totalTextH = lines.length * lineHeight;
+      const startTextY = boxY + (boxH - totalTextH) / 2;
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, boxX + 36, startTextY + idx * lineHeight);
+      });
+
+      const cleanUrl = window.location.protocol.startsWith('http')
+        ? (window.location.host + window.location.pathname).replace(/\/$/, '')
+        : 'Кто ты в нашем отеле HELL?';
+      ctx.fillStyle = '#5C4E52';
+      ctx.font = '400 22px "PT Serif", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Пройди тест и узнай, кто ты:  ' + cleanUrl, W / 2, 1266);
+
+      return new Promise((resolve, reject) => {
+        try {
+          canvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error('Blob generation failed'));
+          }, 'image/png', 0.96);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function downloadCardBlob(blob, roleKey) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hotel-hell-${roleKey}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function copyShareText(roleTitle, toastEl) {
+      const text = `Моя роль в отеле HELL — «${roleTitle}»! Пройди тест и узнай, кто ты: ${window.location.href}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (toastEl) toastEl.textContent = 'Текст и ссылка скопированы!';
+      } catch (e) {
+        if (toastEl) toastEl.textContent = 'Скопируйте ссылку из адресной строки браузера.';
+      }
+    }
+
+    window.shareResultCard = async function(roleKey, forceModal = false) {
+      playPaperClick();
+      const role = ROLES[roleKey];
+      const mainToast = document.getElementById('share-toast');
+      if (mainToast) mainToast.textContent = 'Собираем карточку…';
+
+      try {
+        const blob = await buildShareCardBlob(roleKey);
+        latestCardBlob = blob;
+        if (latestCardUrl) URL.revokeObjectURL(latestCardUrl);
+        latestCardUrl = URL.createObjectURL(blob);
+
+        const shareText = `Моя роль в отеле HELL — «${role.title}»! Пройди тест и узнай, кто ты: ${window.location.href}`;
+        const file = new File([blob], `hotel-hell-${roleKey}.png`, { type: 'image/png' });
+
+        if (!forceModal && navigator.canShare && navigator.canShare({ files: [file] })) {
+          if (mainToast) mainToast.textContent = '';
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Кто ты в нашем отеле HELL?',
+              text: shareText
+            });
+            return;
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') return;
+          }
+        }
+
+        if (mainToast) mainToast.textContent = '';
+        const modal = document.getElementById('share-modal');
+        const imgEl = document.getElementById('share-card-img');
+        const dlBtn = document.getElementById('modal-download-btn');
+        const copyBtn = document.getElementById('modal-copy-btn');
+        const modalToast = document.getElementById('modal-toast');
+
+        imgEl.src = latestCardUrl;
+        modalToast.textContent = '';
+        dlBtn.onclick = () => {
+          playPaperClick();
+          downloadCardBlob(latestCardBlob, roleKey);
+          modalToast.textContent = 'Карточка сохранена!';
+        };
+        copyBtn.onclick = () => {
+          playPaperClick();
+          copyShareText(role.title, modalToast);
+        };
+        modal.classList.add('open');
+      } catch (e) {
+        await copyShareText(role.title, mainToast);
+      }
+    };
+
+    window.closeShareModal = function(e) {
+      if (e && e.target && e.target.id !== 'share-modal') return;
+      const modal = document.getElementById('share-modal');
+      if (modal) modal.classList.remove('open');
+    };
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeShareModal();
+    });
+
+    // =========================================================
+    // ЛОГИКА КВИЗА
+    // =========================================================
+    const screenEl = document.getElementById('screen');
+    let state = {
+      screen: 'intro',
+      step: 0,
+      answers: [],
+      shuffledOptions: []
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function createBannerHtml(baseName, altText) {
+      const paths = [];
+      IMG_EXTS.forEach(ext => paths.push(baseName + ext));
+      IMG_EXTS.forEach(ext => paths.push('images/' + baseName + ext));
+
+      return `
+        <div class="banner-wrap">
+          <img
+            src="${paths[0]}"
+            alt="${altText}"
+            data-paths='${JSON.stringify(paths)}'
+            data-idx="0"
+            onerror="handleImgError(this)"
+          />
+          <div class="banner-placeholder">
+            <strong>HOTEL HELL</strong>
+            <span>Загрузите файл <b>${baseName}.jpg</b> (или .jpeg / .png)</span>
+          </div>
+        </div>
+      `;
+    }
+
+    window.handleImgError = function(img) {
+      const paths = JSON.parse(img.getAttribute('data-paths'));
+      const nextIdx = Number(img.getAttribute('data-idx')) + 1;
+      if (nextIdx < paths.length) {
+        img.setAttribute('data-idx', String(nextIdx));
+        img.src = paths[nextIdx];
+      } else {
+        img.style.display = 'none';
+        const ph = img.parentElement.querySelector('.banner-placeholder');
+        if (ph) ph.classList.add('show');
+      }
+    };
+
+    window.startQuiz = function() {
+      startBackgroundAudio();
+      playPaperClick();
+      state.screen = 'quiz';
+      state.step = 0;
+      state.answers = [];
+      state.shuffledOptions = QUESTIONS.map(q => shuffle(q.options));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.selectAnswer = function(roleKey) {
+      state.answers[state.step] = roleKey;
+      if (state.step < QUESTIONS.length - 1) {
+        playPaperClick();
+        state.step += 1;
+        render();
+      } else {
+        playWarmRevealChord();
+        state.screen = 'result';
+        render();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.goBack = function() {
+      playPaperClick();
+      if (state.step > 0) {
+        state.step -= 1;
+        render();
+      } else {
+        state.screen = 'intro';
+        render();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function getWinningRole() {
+      const counts = {};
+      ROLE_PRIORITY.forEach(r => counts[r] = 0);
+      state.answers.forEach(r => {
+        if (counts[r] !== undefined) counts[r] += 1;
+      });
+      let best = ROLE_PRIORITY[0];
+      ROLE_PRIORITY.forEach(r => {
+        if (counts[r] > counts[best]) best = r;
+      });
+      return { key: best, ...ROLES[best] };
+    }
+
+    function render() {
+      if (state.screen === 'intro') {
+        screenEl.innerHTML = `
+          <div class="screen-anim">
+            ${createBannerHtml(INTRO.banner, INTRO.title)}
+            <section class="content">
+              <div class="eyebrow">Отель HELL · Тест</div>
+              <h1>${INTRO.title}</h1>
+              <div class="divider"></div>
+              <div class="intro-text">
+                ${INTRO.paragraphs.map(p => `<p>${p}</p>`).join('')}
+              </div>
+              <button class="btn" onclick="startQuiz()">Начать тест</button>
+            </section>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'quiz') {
+        const q = QUESTIONS[state.step];
+        const opts = state.shuffledOptions[state.step];
+        const percent = Math.round(((state.step + 1) / QUESTIONS.length) * 100);
+
+        screenEl.innerHTML = `
+          <div class="screen-anim">
+            ${createBannerHtml(q.banner, q.title)}
+            <section class="content">
+              <div class="progress-bar-wrap">
+                <div class="progress-label">Вопрос ${state.step + 1} из ${QUESTIONS.length}</div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${percent}%"></div>
+                </div>
+              </div>
+              <h2>${q.title}</h2>
+              <div class="options">
+                ${opts.map(opt => `
+                  <button class="option-btn" onclick="selectAnswer('${opt.role}')">${opt.text}</button>
+                `).join('')}
+              </div>
+              <button class="back-link" onclick="goBack()">← Назад</button>
+            </section>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'result') {
+        const role = getWinningRole();
+        screenEl.innerHTML = `
+          <div class="screen-anim">
+            ${createBannerHtml(role.banner, role.title)}
+            <section class="content">
+              <div class="eyebrow">Твоя роль в отеле HELL</div>
+              <h1 class="result-role">${role.title}</h1>
+              <div class="divider"></div>
+              <div class="result-desc">${role.description}</div>
+
+              <button class="btn" onclick="shareResultCard('${role.key}', false)">Поделиться карточкой</button>
+              <button class="btn btn-secondary" onclick="shareResultCard('${role.key}', true)">Открыть и скачать карточку</button>
+              <button class="btn btn-ghost" onclick="startQuiz()">Пройти тест ещё раз</button>
+              <div class="toast" id="share-toast"></div>
+            </section>
+          </div>
+        `;
+      }
+    }
+
+    renderSoundButton();
+    render();
+  </script>
+</body>
+</html>
